@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# pre-push hook for ~/code/advent-of-code (symlinked into its .git/hooks/).
+# Syncs to aoc-2026 when master is pushed. Never blocks the push.
+# Install: ln -s ~/code/aoc-2026/tools/pre-push ~/code/advent-of-code/.git/hooks/pre-push
+sync="$(dirname "$(readlink -f "$0")")/sync.sh"
+while read -r _ local_sha remote_ref _; do
+    if [ "$remote_ref" = refs/heads/master ] && [ "$local_sha" != 0000000000000000000000000000000000000000 ]; then
+        "$sync" "$local_sha" || echo "aoc-2026 sync failed (push continues)"
+    fi
+done
+exit 0
