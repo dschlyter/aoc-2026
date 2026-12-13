@@ -32,7 +32,7 @@ def run(path):
         print("---")
 
 def p1(lines):
-    acc = 9463
+    acc = 2026
     for l in lines:
         s = l.split()
         if " if " in l:

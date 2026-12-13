@@ -39,6 +39,16 @@ def parse_token_line(line, filter_regex, split_token):
     no_empty = list(filter(lambda x: len(x) > 0, tokens))
     return no_empty
 
+# like a reverse printf
+# parse("acc = %s %s %d", line) => ["x", "+", 123]
+def parse_line(template, line):
+    pattern = re.escape(template).replace("%s", r"(\S+)").replace("%d", r"(-?\d+)")
+    m = re.fullmatch(pattern, line)
+    if not m:
+        raise Exception(f"Failed to match: {template} for line {line}")
+    return [int(g) if f == "%d" else g
+            for g, f in zip(m.groups(), re.findall(r"%[sd]", template))]
+
 
 def print_states(*sets, flip=False):
     m = {}
