@@ -141,9 +141,10 @@ def bfs2(board, dist_marks, pos):
                     new_pos.append((y2, x2))
             goal_dist = 0
             for y, x in new_pos:
-                goal_dist += dist_marks[y][x]
+                goal_dist = max(goal_dist, dist_marks[y][x])
 
-            heapq.heappush(pq, ((c*len(new_pos) + goal_dist), new_pos, c+1))
+            # post-solution claude feedback: by not overestimating (max instead of sum) - A* is a lot faster (and possibly more correct)
+            heapq.heappush(pq, ((c+1 + goal_dist), new_pos, c+1))
 
     print(len(seen))
     raise Exception("Found no shelter")
